@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-Hans">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>札记 — Effy</title>
+<meta name="description" content="Effy小鱼写的费登奎斯、身体与神经科学、普拉提和颅骶文章，可以按主题查找和搜索。">
+<link rel="canonical" href="https://heyeffy.com/library">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://cdn.jsdelivr.net/npm/lxgw-wenkai-webfont@1.7.0/style.css">
+<style>
+:root{color-scheme:light;--bg:#EDE9E0;--deep:#E2DDD2;--ink:#2B2A26;--soft:#66635A;--line:#C7C2B8;
+ --serif:'Cormorant Garamond','LXGW WenKai','Kaiti SC','STKaiti','KaiTi',Georgia,serif;
+ --sans:-apple-system,BlinkMacSystemFont,'PingFang SC','Hiragino Sans GB','Microsoft YaHei','Noto Sans SC',sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+::selection{background:var(--ink);color:var(--bg)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 clamp(20px,5vw,40px)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:28px 0}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px}
+.logo{font:500 15px/44px var(--serif);letter-spacing:.42em;text-decoration:none;white-space:nowrap}
+.top nav{display:flex;gap:28px;font:15px/44px var(--serif)}
+.top nav a{text-decoration:none;color:var(--soft)}
+.top nav a:hover,.top nav [aria-current]{color:var(--ink)}
+.top nav [aria-current]{border-bottom:1px solid var(--ink);line-height:30px;margin:7px 0}
+@media(max-width:720px){.top{padding:14px 0}.top nav a:not(.keep){display:none}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="https://heyeffy.com/cn">· EFFY ·</a>
+  <nav aria-label="主导航">
+    <a class="keep" href="https://heyeffy.com/cn">主页</a>
+    <a href="https://heyeffy.com/cn#about">关于</a>
+    <a href="https://heyeffy.com/cn#practice">练习</a>
+    <a class="keep" href="#" aria-current="page">札记</a>
+    <a href="https://heyeffy.com/cn#contact">联络</a>
+  </nav>
+</div></header>
+
+<main>
+<style>
+.head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:24px 64px;padding:48px 0 44px;align-items:end}
+.head h1{font:400 clamp(52px,9vw,92px)/1 var(--serif);margin:0}
+.head p{margin:16px 0 0;color:var(--soft);font-size:15px}
+.dir{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 32px}
+.dir button{display:flex;justify-content:space-between;align-items:center;gap:10px;min-height:46px;padding:6px 0;background:none;border:0;border-bottom:1px solid var(--line);text-align:left;font:17px/1.35 var(--serif);cursor:pointer}
+.dir button span:last-child{color:var(--soft);font-size:15px}
+.dir button:hover{border-color:var(--ink)}
+.dir [aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -1px var(--ink)}
+.dir [aria-pressed=true] span:last-child{color:var(--ink)}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr);padding:20px 0 28px}.dir{gap:0 18px}.dir button{font-size:16px}}
+.tools{position:sticky;top:0;z-index:3;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line)}
+.row{display:flex;gap:10px}
+#q{flex:1;height:46px;padding:0 14px;background:var(--deep);border:1px solid var(--line);border-radius:0;font-size:16px;-webkit-appearance:none}
+#q::placeholder{color:var(--soft)}
+#sort{height:46px;padding:0 8px;background:var(--bg);border:1px solid var(--line);border-radius:0;font-size:16px}
+.chips{display:flex;gap:4px 18px;overflow-x:auto;scrollbar-width:none;margin-top:6px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;min-height:40px;padding:0;background:none;border:0;color:var(--soft);font-size:14px;cursor:pointer;white-space:nowrap}
+.chips button:hover{color:var(--ink)}
+.chips [aria-pressed=true]{color:var(--ink);text-decoration:underline;text-underline-offset:6px}
+.state{display:flex;justify-content:space-between;align-items:center;min-height:52px;color:var(--soft);font-size:14px}
+.state button{min-height:44px;background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
+.list{list-style:none;margin:0;padding:0}
+.list a{display:grid;grid-template-columns:104px minmax(0,1fr);gap:4px 24px;padding:22px 0;border-top:1px solid var(--line);text-decoration:none}
+.list li:first-child a{border-top:0}
+.list time{color:var(--soft);font-size:14px;line-height:30px}
+.list h2{font:400 21px/1.45 var(--serif);margin:0}
+.list a:hover h2{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px}
+.list p{margin:6px 0 0;color:var(--soft);font-size:15px;line-height:1.65;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.list small{display:block;margin-top:8px;font-size:13px;color:var(--soft)}
+mark{background:var(--line);color:inherit}
+.empty{padding:56px 0;text-align:center;color:var(--soft)}
+@media(max-width:600px){.list a{grid-template-columns:minmax(0,1fr);padding:18px 0}.list time{line-height:1.4}.list h2{font-size:20px}}
+</style>
+<section id="home" class="wrap">
+  <div class="head">
+    <div><h1>札记</h1><p id="sum">正在打开……</p></div>
+    <div class="dir" id="topics" role="group" aria-label="主题"></div>
+  </div>
+  <div class="tools">
+    <div class="row">
+      <input id="q" type="search" autocomplete="off" placeholder="搜索，比如：迷走神经" aria-label="搜索文章">
+      <select id="sort" aria-label="排序"><option value="new">最新</option><option value="old">最早</option></select>
+    </div>
+    <div class="chips" id="subs" role="group" aria-label="子类" hidden></div>
+    <div class="chips" id="forms" role="group" aria-label="标签"></div>
+  </div>
+  <div class="state"><span id="count" aria-live="polite"></span><button id="clear" type="button" hidden>清除筛选</button></div>
+  <ol class="list" id="list"></ol>
+  <p class="empty" id="empty" hidden>没有找到。换个关键词试试，或者清除筛选。</p>
+</section>
+
+<style>
+#reader{max-width:720px;padding-bottom:24px}
+.back{min-height:44px;background:none;border:0;padding:0;color:var(--soft);cursor:pointer;font-size:15px}
+.back:hover{color:var(--ink)}
+#reader h1{font:400 clamp(28px,5vw,40px)/1.35 var(--serif);margin:28px 0 16px;overflow-wrap:anywhere}
+.info{color:var(--soft);font-size:14px;margin:0}
+.lead{margin:28px 0 0;font:19px/1.75 var(--serif);white-space:pre-line}
+.text{margin-top:32px;font-size:17px;line-height:1.95;overflow-wrap:anywhere}
+.text p{margin:0 0 1.15em}
+.src{margin:24px 0 0;color:var(--soft);font-size:15px}
+.go{display:inline-flex;align-items:center;min-height:48px;margin-top:28px;padding:0 22px;border:1px solid var(--ink);text-decoration:none}
+.go:hover{background:var(--ink);color:var(--bg)}
+.near{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:56px;border-top:1px solid var(--line);padding-top:20px}
+.near a{text-decoration:none;font:17px/1.5 var(--serif)}
+.near a:hover{text-decoration:underline;text-underline-offset:4px}
+.near a:last-child:not(:first-child){text-align:right}
+.near small{display:block;font:13px/1.8 var(--sans);color:var(--soft)}
+</style>
+<section id="reader" class="wrap" hidden>
+  <button class="back" id="back" type="button">← 全部札记</button>
+  <article id="art"></article>
+  <div class="near" id="near"></div>
+</section>
+</main>
+
+<style>
+footer{margin-top:88px;border-top:1px solid var(--line);padding:36px 0 56px;color:var(--soft);font-size:14px;line-height:1.85}
+footer p{margin:0;max-width:62ch}
+footer p+p{margin-top:12px}
+</style>
+<footer><div class="wrap">
+  <p>原创文章版权归 Effy小鱼所有，转载请先联系我。译文与读书、视频笔记中引用的内容，版权归原作者所有，出处见各篇文章。如有不妥，请联系我。</p>
+  <p>微信公众号：HeyEffy鱼　<a href="https://heyeffy.com/cn#contact">联络方式</a></p>
+</div></footer>
+
+<script>
+{
+const TOPICS=[['费登奎斯：是什么&原理',['入门与常见问题','核心概念','费登奎斯与AI时代','师资培训与业界']],['身体与神经科学知识',['疼痛、代偿与体态','大脑与神经可塑性','迷走神经与压力情绪','局部身体与具身感知','睡眠']],['个人成长与AI时代',[]],['我们的身体故事',[]],['费登奎斯：练习',[]],['颅骶疗法',[]],['女性健康与减脂',[]],['随笔与新加坡生活',[]]];
+const FORMS=['个案','练习课','读读书','博主精读','译文','Q&A','关于我','课程招募'];
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const st={q:'',topic:'',sub:'',form:'',sort:'new'};
+let A=[],shown=[],scroll=0;
+const words=()=>st.q.toLowerCase().split(/\s+/).filter(Boolean);
+const pick=skip=>A.filter(a=>(skip==='topic'||((!st.topic||a.topics.includes(st.topic))&&(!st.sub||a.subtopics[st.topic]===st.sub)))
+  &&(skip==='form'||!st.form||a.forms.includes(st.form))&&words().every(w=>a.hay.includes(w)));
+const btn=(k,v,label,n,on)=>`<button type="button" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}"><span>${esc(label)}</span> <span>${n}</span></button>`;
+const hit=s=>{let h=esc(s);if(words().length){const re=new RegExp('('+words().map(w=>esc(w).replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|')+')','gi');h=h.replace(re,'<mark>$1</mark>');}return h;};
+const snip=a=>{const w=words()[0],b=a.body.replace(/\s+/g,' ');const i=w?b.toLowerCase().indexOf(w):-1;
+  return i<0?(a.digest||b.slice(0,90)):(i>28?'…':'')+b.slice(Math.max(0,i-28),i+80);};
+function draw(){
+  const t=pick('topic'),f=pick('form');
+  $('topics').innerHTML=TOPICS.map(([n])=>btn('topic',n,n,t.filter(a=>a.topics.includes(n)).length,st.topic===n)).join('');
+  const cur=TOPICS.find(x=>x[0]===st.topic),subs=cur?cur[1]:[];
+  $('subs').hidden=!subs.length;
+  $('subs').innerHTML=subs.map(n=>btn('sub',n,n,t.filter(a=>a.topics.includes(st.topic)&&a.subtopics[st.topic]===n).length,st.sub===n)).join('');
+  $('forms').innerHTML=FORMS.map(n=>btn('form',n,n,f.filter(a=>a.forms.includes(n)).length,st.form===n)).join('');
+  shown=pick().sort((x,y)=>(st.sort==='new'?-1:1)*x.date.localeCompare(y.date));
+  $('count').textContent=shown.length+' 篇';
+  $('clear').hidden=!(st.q||st.topic||st.form);
+  $('empty').hidden=!!shown.length;
+  $('list').innerHTML=shown.map(a=>`<li><a href="#${a.id}"><time>${esc(a.date.slice(0,10).replace(/-/g,'.'))}</time><div><h2>${hit(a.title)}</h2><p>${hit(snip(a))}</p><small>${esc([...a.topics,...a.forms].join(' / '))}${a.mode==='link'?' / 全文在公众号 ↗':''}</small></div></a></li>`).join('');
+}
+function route(){
+  const a=A.find(x=>x.id===location.hash.slice(1));
+  if(!a){const was=$('home').hidden;$('reader').hidden=true;$('home').hidden=false;document.title='札记 — Effy';if(was)scrollTo(0,scroll);return;}
+  if(!$('home').hidden)scroll=scrollY;
+  $('home').hidden=true;$('reader').hidden=false;document.title=a.title+' — Effy';
+  const kinds=[...a.topics.map(t=>a.subtopics[t]?t+'（'+a.subtopics[t]+'）':t),...a.forms].join(' / ');
+  $('art').innerHTML=`<h1>${esc(a.title)}</h1><p class="info">${esc(a.date.slice(0,10).replace(/-/g,'.'))}　${esc(kinds)}</p>`
+   +(a.digest?`<p class="lead">${esc(a.digest)}</p>`:'')
+   +(a.mode==='link'?'':`<div class="text">${a.body.split(/\n{2,}/).map(p=>`<p>${esc(p).replace(/\n/g,'<br>')}</p>`).join('')}</div>`)
+   +(a.src?`<p class="src">出处：${esc(a.src)}</p>`:'')
+   +`<a class="go" href="${esc(a.url)}" target="_blank" rel="noopener">${a.mode==='link'?'去公众号读全文':'在公众号打开原文'} ↗</a>`;
+  const L=shown.includes(a)?shown:A,i=L.indexOf(a),n=(x,l)=>x?`<a href="#${x.id}"><small>${l}</small>${esc(x.title)}</a>`:'<span></span>';
+  $('near').innerHTML=n(L[i-1],'上一篇')+n(L[i+1],'下一篇');
+  scrollTo(0,0);
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-k]');if(!b)return;
+  const k=b.dataset.k,v=b.dataset.v;st[k]=st[k]===v?'':v;if(k==='topic')st.sub='';draw();});
+let tm;$('q').addEventListener('input',e=>{clearTimeout(tm);tm=setTimeout(()=>{st.q=e.target.value.trim();draw();},150);});
+$('sort').addEventListener('change',e=>{st.sort=e.target.value;draw();});
+$('clear').addEventListener('click',()=>{Object.assign(st,{q:'',topic:'',sub:'',form:''});$('q').value='';draw();});
+$('back').addEventListener('click',()=>{location.hash='';});
+addEventListener('hashchange',route);
+fetch('library-data.json').then(r=>{if(!r.ok)throw 0;return r.json();}).then(d=>{
+  A=d.map(a=>({...a,hay:(a.title+'\n'+a.digest+'\n'+a.body).toLowerCase()}));
+  const y=A.map(a=>a.date.slice(0,7).replace('-','.')).sort();
+  $('sum').textContent=`${A.length} 篇，${y[0]} – ${y[y.length-1]}`;
+  draw();route();
+}).catch(()=>{$('sum').textContent='文章没有加载出来，请刷新再试一次。';});
+}
+</script>
+</body>
+</html>
